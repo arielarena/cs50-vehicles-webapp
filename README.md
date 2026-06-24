@@ -96,7 +96,7 @@ This is it, thank you for visiting Enginity!
 
 Ariel.
 
-EDIT (Jun. 2026): I would like to point out that this project was done before I started university, thus I am aware that there are a lot of possible upgrades and optimizations to be done, though I prefer keeping the project in its original form to show it how it is.
+EDIT (Jun. 2026): I would like to point out that this project was done before I started university, thus I am aware that there are a lot of possible upgrades and optimizations to be done, though I prefer keeping the project in its original form to show it as it is.
 
 (ESPAÑOL)
 
