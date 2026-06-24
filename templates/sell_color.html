@@ -1,0 +1,47 @@
+{% extends "layout.html" %}{% block scripts %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let input = document.querySelector("#sell_color");
+    let go_back = document.querySelector("#color_go_back");
+    go_back.addEventListener("click", function () {
+      input.required = false;
+    });
+  });
+</script>
+
+{% endblock %} {% block title %} ENGENITY | Sell your car {% endblock %} {%
+block main %}
+<div class="background-sell mt-5 mx-auto">
+  <h5 class="h5-sell mx-auto mt-4 mb-4">Sell your car.</h5>
+  <hr />
+  <h1 class="h1-sell mt-5">Which color is it?</h1>
+  <form class="mt-5 mx-auto" action="/sell" method="post">
+    <input
+      id="sell_color"
+      class="form-control mx-auto w-auto"
+      name="sell_color"
+      type="text"
+      autocomplete="off"
+      placeholder="Color..."
+      autofocus
+      required
+    />
+    <button
+      class="btn btn-primary mt-5 mr-2 d-inline-block"
+      name="color_continue"
+      type="submit"
+    >
+      Continue
+    </button>
+    <button
+      id="color_go_back"
+      class="btn btn-secondary mt-5 ml-2 d-inline-block"
+      name="color_go_back"
+      type="submit"
+    >
+      Go back
+    </button>
+  </form>
+</div>
+{% endblock %}

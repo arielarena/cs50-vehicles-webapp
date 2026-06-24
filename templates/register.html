@@ -1,0 +1,43 @@
+{% extends "layout.html" %} {% block title %} ENGENITY | Register {% endblock %}
+{% block main %}
+<div class="background-login-and-register mx-auto mt-5 mb-5">
+  <h1 class="h1-login-and-register mx-auto mb-5"><em>Register.</em></h1>
+  <form action="/register" method="post">
+    <div class="mb-3">
+      <input
+        autocomplete="off"
+        autofocus
+        class="form-control mx-auto w-auto"
+        name="username"
+        placeholder="Username"
+        type="text"
+      />
+    </div>
+    <div class="mb-3">
+      <input
+        class="form-control mx-auto w-auto"
+        name="password"
+        placeholder="Password"
+        type="password"
+      />
+      <small class="form-text text-muted mr-3 ml-3"
+        >Password must contain at least 8 characters and a "." or a "_"</small
+      >
+    </div>
+    <div class="mb-3">
+      <input
+        class="form-control mx-auto w-auto"
+        name="confirmation"
+        placeholder="Confirm password"
+        type="password"
+      />
+    </div>
+    <button class="btn btn-primary d-block mx-auto" type="submit">
+      Register
+    </button>
+  </form>
+  {% if error_message %}
+  <p class="output-login-and-register mt-4 ml-3 mr-3">{{ error_message }}</p>
+  {% endif %}
+</div>
+{% endblock %}

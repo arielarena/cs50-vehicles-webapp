@@ -1,0 +1,76 @@
+{% extends "layout.html" %} {% block scripts %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let input = document.querySelector("#search");
+    input.addEventListener("input", async function () {
+      let response = await fetch("/search?q=" + input.value);
+      let cars = await response.text();
+      document.querySelector("#result").innerHTML = cars;
+      if (input.value == "") {
+        document.querySelector("#result").innerHTML = "";
+      }
+    });
+  });
+</script>
+
+{% endblock %}{% block title %} ENGENITY | Home {% endblock %} {% block search
+%}
+<div class="search-bar">
+  <form
+    id="search_form"
+    action="/"
+    method="post"
+    class="d-flex position-relative"
+  >
+    <input
+      id="search"
+      class="form-control"
+      name="q"
+      type="text"
+      autocomplete="off"
+      placeholder="Search..."
+      required
+    />
+    <button type="submit" class="btn btn-link ml-3 search-btn">
+      <img
+        src="../static/misc/search_icon.png"
+        alt="search icon"
+        class="search-img"
+      />
+    </button>
+  </form>
+  <div id="result"></div>
+</div>
+{% endblock %} {% block main %}
+<div class="mt-5 ml-5 mr-5">
+  <h1 class="h1-index">Welcome to Enginity!</h1>
+  <p class="p-index">
+    You buy. You sell. <span class="span">We connect.</span>
+  </p>
+  {% for vehicle in vehicles %}
+  <a href="/car?id={{ vehicle['id'] }}">
+    <div class="vehicle-div-index-and-results">
+      <div class="vehicle-image-div-index-and-results">
+        <img
+          src="{{ vehicle['image_dir'] + '/' + vehicle['image_file'] }}"
+          alt="Vehicle"
+          class="vehicle-img-index-and-results"
+        />
+      </div>
+      <div class="vehicle-info-less-index-and-results">
+        <div>
+          <span>{{ vehicle["name"] }} • {{ vehicle["year"] }}</span>
+        </div>
+        <div>
+          <p>{{ vehicle["brand"] }} - {{ vehicle["mileage"] }}km</p>
+        </div>
+        <div>
+          <span>{{ vehicle["price"] | usd }}</span>
+        </div>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

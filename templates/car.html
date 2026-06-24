@@ -1,0 +1,199 @@
+{% extends "layout.html" %}{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let input = document.querySelector("#search");
+    input.addEventListener("input", async function () {
+      let response = await fetch("/search?q=" + input.value);
+      let cars = await response.text();
+      document.querySelector("#result").innerHTML = cars;
+      if (input.value == "") {
+        document.querySelector("#result").innerHTML = "";
+      }
+    });
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let previous_button = document.querySelector(".previous_button");
+    let next_button = document.querySelector(".next_button");
+    let len_imgs = next_button.id - 1;
+    let car_img = document.querySelector(".car_img");
+    let previous_arrow = document.querySelector("#previous_arrow");
+    let next_arrow = document.querySelector("#next_arrow");
+    let cursor = 0;
+    next_button.addEventListener("click", function () {
+      cursor += 1;
+      if (cursor == 0) {
+        previous_arrow.hidden = true;
+      } else {
+        previous_arrow.hidden = false;
+      }
+      if (cursor == len_imgs) {
+        next_arrow.hidden = true;
+      } else {
+        next_arrow.hidden = false;
+      }
+      if (cursor == 0) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[0] }}";
+      } else if (cursor == 1) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[1] }}";
+      } else if (cursor == 2) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[2] }}";
+      } else if (cursor == 3) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[3] }}";
+      } else if (cursor == 4) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[4] }}";
+      } else if (cursor == 5) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[5] }}";
+      } else if (cursor == 6) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[6] }}";
+      } else if (cursor == 7) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[7] }}";
+      } else if (cursor == 8) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[8] }}";
+      } else if (cursor == 9) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[9] }}";
+      }
+    });
+    previous_button.addEventListener("click", function () {
+      cursor -= 1;
+      if (cursor == 0) {
+        previous_arrow.hidden = true;
+      } else {
+        previous_arrow.hidden = false;
+      }
+      if (cursor == len_imgs) {
+        next_arrow.hidden = true;
+      } else {
+        next_arrow.hidden = false;
+      }
+      if (cursor == 0) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[0] }}";
+      } else if (cursor == 1) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[1] }}";
+      } else if (cursor == 2) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[2] }}";
+      } else if (cursor == 3) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[3] }}";
+      } else if (cursor == 4) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[4] }}";
+      } else if (cursor == 5) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[5] }}";
+      } else if (cursor == 6) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[6] }}";
+      } else if (cursor == 7) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[7] }}";
+      } else if (cursor == 8) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[8] }}";
+      } else if (cursor == 9) {
+        car_img.src = "{{ car['image_dir'] }}/{{ imgs[9] }}";
+      }
+    });
+  });
+</script>
+
+{% endblock %}{% block title %} ENGENITY | {{ car['brand'] }} {{ car['name'] }}
+{% endblock %} {% block search %}
+<div class="search-bar">
+  <form
+    id="search_form"
+    action="/"
+    method="post"
+    class="d-flex position-relative"
+  >
+    <input
+      id="search"
+      class="form-control"
+      name="q"
+      type="text"
+      autocomplete="off"
+      placeholder="Search..."
+      required
+    />
+    <button type="submit" class="btn btn-link ml-3 search-btn">
+      <img
+        src="../static/misc/search_icon.png"
+        alt="search icon"
+        class="search-img"
+      />
+    </button>
+  </form>
+  <div id="result"></div>
+</div>
+{% endblock %} {% block main %}
+<div class="ml-5 mr-5">
+  <div class="mt-5 mb-5">
+    <h1 class="vehicle-brand-name-car">{{ car["brand"] }} {{ car["name"] }}</h1>
+  </div>
+  <div class="d-flex position-relative">
+    <div class="previous_arrow" id="previous_arrow" hidden>
+      <button
+        type="button"
+        id="0"
+        class="btn previous_button buttons prev-btn-car"
+      >
+        <img
+          src="static/misc/previous_image.png"
+          alt="Previous image"
+          class="icon-img-car"
+        />
+      </button>
+    </div>
+    <div>
+      <img
+        class="car_img img-car"
+        src="{{ car['image_dir'] }}/{{ imgs[0] }}"
+        alt="Image of {{ car['brand'] }} {{ car['name'] }}"
+      />
+    </div>
+    <div class="next_arrow" id="next_arrow">
+      <button
+        type="button"
+        id="{{ len_imgs }}"
+        class="btn next_button buttons next-btn-car"
+      >
+        <img
+          src="static/misc/next_image.png"
+          alt="Next image"
+          class="icon-img-car"
+        />
+      </button>
+    </div>
+  </div>
+  <div>
+    <div class="mt-5">
+      <h2 class="mb-4 vehicle-price-car">USD {{ car["price"] | usd }}</h2>
+      <hr />
+      <h4 class="mt-4 mb-3 vehicle-mileage-car">
+        Mileage: {{ car["mileage"] }}km
+      </h4>
+      <h4 class="mb-3 vehicle-year-car">Year: {{ car["year"] }}</h4>
+      <h4 class="mb-3 vehicle-transmission-car">
+        Transmission: {{ car["transmission"] }}
+      </h4>
+      <h4 class="mb-4 vehicle-color-car">Color: {{ car["color"] }}</h4>
+      <br />
+      <h4 class="vehicle-region-country-car">
+        <em>{{ car["region"] }}, {{ car["country"] }}</em>
+      </h4>
+      <br />
+    </div>
+    <div>
+      <h4 class="mt-4 vehicle-description-car">Description:</h4>
+      <p>
+        {% if car["extra_description"] %}{{ car["extra_description"] }}{% else
+        %}No description provided.{% endif %}
+      </p>
+    </div>
+    {% if not car["buyer_id"] %}{% if car["seller_id"] != session["user_id"] %}
+    <div>
+      <a href="/buy?id={{ car['id'] }}">
+        <button type="submit" class="btn btn-primary btn-buy mb-5 mt-5">
+          Buy
+        </button>
+      </a>
+    </div>
+    {% endif %} {% endif %}
+  </div>
+</div>
+{% endblock %}

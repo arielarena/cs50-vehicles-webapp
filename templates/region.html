@@ -1,0 +1,3 @@
+{% for region in regions %}
+<option value="{{ region }}" {% if user_info['region'].capitalize() == region.capitalize() %}selected{% endif %}>{{ region }}</option>
+{% endfor %}

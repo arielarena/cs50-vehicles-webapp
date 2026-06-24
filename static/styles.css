@@ -1,0 +1,516 @@
+:root {
+    --bg-color: #192841;
+    --border-color: #5d697a;
+}
+
+* {
+    color: #fff;
+    font-weight: 500;
+}
+
+body {
+    background-color: var(--bg-color)
+}
+
+header {
+    background-color: var(--bg-color);
+    text-decoration: none;
+    border-bottom: 2px solid var(--border-color);
+}
+
+a {
+    text-decoration: none !important;
+    color: #fff !important;
+    font-weight: 500;
+}
+
+hr {
+    background-color: var(--border-color);
+}
+
+td, td>a {
+    white-space: nowrap;
+    overflow: hidden;
+    font-weight: 300 !important;
+}
+
+th {
+    font-weight: 600;
+}
+
+option {
+    color: #000 !important;
+    font-weight: 400;
+}
+
+small {
+    text-align: center;
+}
+
+@media (max-width: 1500px) {
+    .vehicle-image-img-buy {
+        width: 70%;
+    } 
+    .vehicle-info-less-index-and-results {
+        font-size: 1.2em;
+    }
+}
+
+@media (min-width: 1500.01px) {
+    .vehicle-image-div-buy {
+        width: 40%;
+    }
+    .img-car {
+        width: 50%;
+    }
+    .next-btn-car {
+        right: 50%;
+    }
+    .vehicle-info-less-index-and-results {
+        font-size: 1.5em;
+    } 
+}
+
+@media (max-width: 1000px) {
+
+    .search-bar {  
+        width: 17.9vw;
+        margin-left: 0.5em;
+    }
+
+    .search-output {
+        width: 17.9vw;
+    }
+    #result {
+        width: fit-content;
+        list-style-type: none;
+        padding-left: 0;
+    }
+    #result>li {
+        margin-bottom: 1em;
+        margin-left: 7px;
+    }
+
+    .vehicle-image-div-index-and-results {
+        display: block;
+    }
+    .vehicle-info-less-index-and-results {
+        font-size: 1em;
+        display: block;
+        margin: 0.5em 0;
+        position: sticky;
+    }
+    .h1-sell {
+        font-size: 2.8rem;
+    }
+}
+
+@media (min-width: 1000px) {
+
+    .search-bar {  
+        width: 37vw;
+        margin-left: 0.5em;
+    }
+
+    .search-output {
+        width: 37vw;
+    }
+
+    .vehicle-image-div-index-and-results {
+        display: inline-block;
+    }
+    .vehicle-info-less-index-and-results {
+        display: inline-block;
+        margin: 0 2em;
+        position: relative;
+        top: 1em;
+    }
+    .h1-sell {
+        font-size: 3.44rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    table {
+        font-size: 1em;
+    }
+
+    .search-bar {  
+        width: 98.3%;
+        margin-left: 0;
+    }
+
+    .search-output {
+        width: calc(98.3% - 31.46px);
+    }
+
+
+    .background-buy {
+        width: 100%;
+        border: none;
+        margin: -2px auto 0 auto;
+    }
+    .h1-buy {
+        font-size: 10vw;
+    }
+    .seller-info-buy {
+        font-size: 7vw;
+    }
+    .vehicle-brand-name-buy {
+        font-size: 8vw;
+    }
+    .vehicle-price-buy {
+        font-size: 6vw;
+    }
+    .p-buy {
+        font-size: 3vw;
+    }
+    .img-car {
+        width: 100%;
+    }
+    .next-btn-car {
+        right: 0;
+    }
+    .vehicle-brand-name-car {
+        font-size: 9vw;
+    }
+    .vehicle-price-car {
+        font-size: 7vw;
+    }
+    .vehicle-mileage-car, .vehicle-year-car, .vehicle-transmission-car, .vehicle-color-car, .vehicle-region-country-car, .vehicle-description-car {
+        font-size: 5vw;
+    }
+    .h1-country {
+        font-size: 12vw;
+    }
+    .background-sell {
+        width: 100%;
+        border: none;
+    }
+    .h5-sell {
+        font-size: 1.25rem;
+    }
+    .h1-sell {
+        font-size: 9vw;
+    }
+    .img-sell {
+        width: 50vw;
+        display: block !important;
+    }
+}
+
+@media (min-width: 767.99px) {
+
+    table {
+        font-size: 1.35em;
+    }
+
+    .background-buy {
+        width: 60%;
+        border: 4px double var(--border-color);
+        border-radius: 10px;
+    }
+    .h1-buy {
+        font-size: 4rem;
+    }
+    .seller-info-buy {
+        font-size: 3rem;
+    }
+    .vehicle-brand-name-buy {
+        font-size: 2.4rem;
+    }
+    .vehicle-price-buy {
+        font-size: 1.6rem;
+    }
+    .p-buy {
+        font-size: 1rem;
+    }  
+    .img-car {
+        width: 70%;
+    }
+    
+    .next-btn-car {
+        right: 30%;
+    }
+    .h1-country {
+        font-size: 4rem;
+    }
+    .background-sell {
+        width: 60%;
+        border: 4px double var(--border-color);
+        border-radius: 10px;
+    }
+    .h5-sell {
+        font-size: 1.15rem;
+    }
+    .img-sell {
+        width: 25vw;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 550px) {
+    .p-buy {
+        font-size: 4.2vw;
+    }
+    .btn-buy {
+        font-size: 5vw;
+        padding: 2vw 4vw;
+    }
+    .spacer-buy {
+        display: inline-block;
+        width: 4vw;
+    }
+    .buttons {
+        top: 38%;
+    }
+    .icon-img-car {
+        width: 2rem;
+    }
+    .vehicle-brand-name-car {
+        font-size: 10vw;
+    }
+    .vehicle-price-car {
+        font-size: 8vw;
+    }
+    .vehicle-mileage-car, .vehicle-year-car, .vehicle-transmission-car, .vehicle-color-car, .vehicle-region-country-car, .vehicle-description-car {
+        font-size: 6vw;
+    }
+    .input-country {
+        width: 80%;
+    }
+    .background-country {
+        width: 85vw;
+    }
+    .vehicle-img-index-and-results {
+        width: 100%;
+    }
+    .h1-index {
+        font-size: 12vw;
+    }
+    .p-index {
+        font-size: 4.2vw;
+    }
+    .vehicle-info-less-index-and-results {
+        font-size: 6vw;
+    }
+    .background-login-and-register {
+        width: 100%;
+    }
+    .h1-login-and-register {
+        font-size: 12vw;
+    }
+    .background-results {
+        margin-top: 1.5rem !important;
+    }
+    .h3-results {
+        font-size: 7vw;
+        margin-top: 1rem;
+    }
+    .text-results {
+        font-size: 4vw;
+    }
+    .min-mileage-results, .max-mileage-results, .min-price-results, .max-price-results, .transmission-results {
+        display: inline-block;
+        width: 30vw;
+    }
+    .p-mileage-results, .p-price-results {
+        display: none !important;
+    }
+}
+
+@media (min-width: 550.01px) {
+    .btn-buy {
+        font-size: 1.4rem;
+        padding: 0.5rem 1.2rem;
+        margin: auto;
+    }
+    .spacer-buy {
+        display: inline-block;
+        width: 2rem;
+    }
+    .buttons {
+        top: 42%;
+    }  
+    .icon-img-car {
+        width: 3rem;
+    } 
+    .input-country {
+        width: 20rem;
+    }
+    .vehicle-img-index-and-results {
+        width: 25em;
+    }
+    .h1-index {
+        font-size: 3em;
+    }
+    .p-index {
+        font-size: 1.05em;
+    }
+    .background-login-and-register {
+        width: fit-content;
+        padding: 10em 8em;
+        border: 4px double var(--border-color);
+        border-radius: 10px;
+    }
+    .min-mileage-results, .max-mileage-results, .min-price-results, .max-price-results, .transmission-results {
+        width: 20vw;
+    }
+}
+
+@media (max-width: 400px) {
+    .buttons {
+        top: 33%;
+    }
+    .vehicle-brand-name-car {
+        font-size: 11vw;
+    }
+    .vehicle-price-car {
+        font-size: 9vw;
+    }
+    .vehicle-mileage-car, .vehicle-year-car, .vehicle-transmission-car, .vehicle-color-car, .vehicle-region-country-car, .vehicle-description-car {
+        font-size: 7vw;
+    }
+    .input-image-sell {
+        width: 90vw !important;
+    }
+    .h1-conf-sell {
+        font-size: 12vw;
+    }
+    .conf-continue-sell {
+        display: block !important;
+    }
+    .conf-go-back-sell {
+        display: block !important;
+        margin-left: 0 !important;
+        margin-top: 8px;
+    }
+}
+
+.search-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+.search-img {
+    height: 20px;
+}
+.search-output {
+    z-index: 2;
+    position: absolute;
+    background-color: var(--bg-color);
+    border: 4px double var(--border-color);
+    border-radius: 10px;
+    padding: 7px;
+}
+
+.span {
+    text-decoration: underline;
+}
+
+
+.background-buy {
+    text-align: center;
+    max-width: 1600px;
+    height: 100%;   
+    background-color: var(--bg-color);
+    margin-top: -2px;
+}
+
+.h1-buy {
+    margin: 3rem 2.25rem 0.5rem 2.25rem;
+    text-align: center;
+    display: inline-block;
+}
+
+.vehicle-image-div-buy {
+    text-align: center;
+    
+}
+
+.vehicle-image-img-buy {
+    border: 5px outset var(--border-color);
+    border-radius: 10px;
+    aspect-ratio: 16/9;
+}
+
+.card-buy {
+    display: inline-block;
+    padding: 6px;
+    border: 4px groove var(--border-color);
+    border-radius: 10px;
+}
+
+.img-car {
+    aspect-ratio: 16/9;
+    outline: #000 auto 5px;
+}
+
+.prev-btn-car {
+    left: 0;
+}
+
+.buttons {
+    position: absolute;
+}
+
+.background-country {
+    max-width: fit-content;
+    text-align: center;
+    height: 100%;
+}
+
+.background-history {
+    width: 85vw;
+    max-width: 1000px;
+}
+
+.vehicle-div-index-and-results {
+    margin-bottom: 1em;
+    border-top: var(--border-color) solid 1px;
+    border-bottom: var(--border-color) solid 1px;
+}
+
+.vehicle-img-index-and-results {
+    aspect-ratio: 16/9;
+}
+
+.h1-login-and-register, .output-login-and-register {
+    text-align: center;
+}
+
+.min-mileage-results, .max-mileage-results, .min-price-results, .max-price-results, .transmission-results {
+    display: inline-block;
+}
+
+.p-mileage-results, .p-price-results {
+    width: fit-content;
+}
+
+.background-sell {
+    text-align: center;
+    max-width: 1600px;
+    height: calc(100vh - 162px);
+}
+
+.h1-sell {
+    margin: 3rem 2.25rem 0.5rem 2.25rem;
+    text-align: center;
+    display: inline-block;
+}
+
+.img-sell {
+    object-fit: cover;
+    aspect-ratio: 16 / 9;
+}
+
+.textarea-support {
+    width: 100%;
+    max-width: 800px;
+}
+
+.input-support {
+    width: 100%;
+    max-width: 207px;
+}

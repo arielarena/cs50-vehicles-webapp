@@ -1,0 +1,64 @@
+{% extends "layout.html" %}{% block scripts %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let input1 = document.querySelector("#sell_year");
+    let input2 = document.querySelector("#sell_mileage");
+    let go_back = document.querySelector("#year_mileage_go_back");
+    go_back.addEventListener("click", function () {
+      input1.required = false;
+      input1.min = "";
+      input1.max = "";
+      input2.required = false;
+      input2.min = "";
+    });
+  });
+</script>
+
+{% endblock %} {% block title %} ENGENITY | Sell your car {% endblock %} {%
+block main %}
+<div class="background-sell mt-5 mx-auto">
+  <h5 class="h5-sell mx-auto mt-4 mb-4">Sell your car.</h5>
+  <hr />
+  <h1 class="h1-sell mt-5">What year is it and what is its mileage?</h1>
+  <form class="mt-5 mx-auto" action="/sell" method="post">
+    <input
+      id="sell_year"
+      class="form-control mx-auto w-auto mb-3"
+      name="sell_year"
+      type="number"
+      autocomplete="off"
+      placeholder="Year..."
+      autofocus
+      required
+      min="1886"
+      max="2024"
+    />
+    <input
+      id="sell_mileage"
+      class="form-control mx-auto w-auto"
+      name="sell_mileage"
+      type="number"
+      autocomplete="off"
+      placeholder="Mileage (km)..."
+      required
+      min="0"
+    />
+    <button
+      class="btn btn-primary mt-5 mr-2 d-inline-block"
+      name="year_mileage_continue"
+      type="submit"
+    >
+      Continue
+    </button>
+    <button
+      id="year_mileage_go_back"
+      class="btn btn-secondary mt-5 ml-2 d-inline-block"
+      name="year_mileage_go_back"
+      type="submit"
+    >
+      Go back
+    </button>
+  </form>
+</div>
+{% endblock %}

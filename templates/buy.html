@@ -1,0 +1,78 @@
+{% extends "layout.html" %}{% block scripts %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let toggle_confirm = document.querySelector("#toggle_confirm");
+    toggle_confirm.addEventListener("click", function () {
+      let confirmation = document.querySelector("#confirmation");
+      let button_1 = document.querySelector("#button_1");
+      confirmation.hidden = false;
+      button_1.hidden = true;
+      toggle_confirm.hidden = true;
+    });
+  });
+</script>
+
+{% endblock %}{% block title %} ENGENITY | Confirm purchase {% endblock %} {%
+block main %}
+<div class="mx-auto background-buy">
+  <div class="mx-auto">
+    <h1 class="h1-buy">
+      <em>Confirm your purchase.</em>
+    </h1>
+  </div>
+  <div>
+    <div class="mx-auto mt-5 mb-5 vehicle-image-div-buy">
+      <img
+        src="{{ car['image_dir'] }}/{{ car['image_file'] }}"
+        alt="Image of vehicle"
+        class="img-fluid vehicle-image-img-buy"
+      />
+    </div>
+    <h3 class="vehicle-brand-name-buy mb-3">
+      {{ car['brand'] }} {{ car['name'] }}
+    </h3>
+    <h4 class="vehicle-price-buy mb-3">${{ car['price'] }}</h4>
+    <p class="lead p-buy card-buy">
+      <strong>Card: {{ card }}</strong>
+    </p>
+  </div>
+  <div>
+    <form action="/buy?id={{ car['id'] }}" method="post" class="mt-4 mb-5">
+      <button
+        type="submit"
+        name="cancel"
+        id="button_1"
+        class="btn btn-secondary btn-buy"
+      >
+        Go back
+      </button>
+      <div class="spacer-buy"></div>
+      <button type="button" id="toggle_confirm" class="btn btn-success btn-buy">
+        Confirm
+      </button>
+      <div id="confirmation" hidden>
+        <p class="p-buy">Are you sure you want to make this purchase?</p>
+        <button type="submit" name="cancel" class="btn btn-danger btn-buy">
+          No, go back
+        </button>
+        <div class="spacer-buy"></div>
+        <button type="submit" name="confirm" class="btn btn-success btn-buy">
+          Yes, continue
+        </button>
+      </div>
+    </form>
+  </div>
+  <hr />
+  <div class="mb-5">
+    <h1 class="h1-buy seller-info-buy mb-5">
+      <em>Information about the seller.</em>
+    </h1>
+    <p class="p-buy">Username: {{ seller_info['username'] }}</p>
+    <p class="p-buy">Phone number: +{{ seller_info['phone_num'] }}</p>
+    <p class="p-buy">
+      {{ seller_info['region'] }}, {{ seller_info['country'] }}
+    </p>
+  </div>
+</div>
+{% endblock %}

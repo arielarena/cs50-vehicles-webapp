@@ -1,0 +1,27 @@
+{% extends "layout.html" %}{% block title %} ENGENITY | Sell your car {%
+endblock %} {% block main %}
+<div class="background-sell mt-5 mx-auto">
+  <h5 class="h5-sell mx-auto mt-4 mb-4">Sell your car.</h5>
+  <hr />
+  <h1 class="h1-sell mt-5">Which brand is it?</h1>
+  <form class="mt-5 mx-auto" action="/sell" method="post">
+    <input
+      id="sell_brand"
+      class="form-control mx-auto w-auto"
+      name="sell_brand"
+      type="text"
+      autocomplete="off"
+      placeholder="Brand..."
+      autofocus
+      required
+    />
+    <button
+      name="brand_continue"
+      class="btn btn-primary mt-5 d-inline-block mx-auto"
+      type="submit"
+    >
+      Continue
+    </button>
+  </form>
+</div>
+{% endblock %}

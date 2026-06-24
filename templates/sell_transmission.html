@@ -1,0 +1,34 @@
+{% extends "layout.html" %}{% block title %} ENGENITY | Sell your car {%
+endblock %} {% block main %}
+<div class="background-sell mt-5 mx-auto">
+  <h5 class="h5-sell mx-auto mt-4 mb-4">Sell your car.</h5>
+  <hr />
+  <h1 class="h1-sell mt-5">Which type of transmission does it have?</h1>
+  <form class="mt-5 mx-auto" action="/sell" method="post">
+    <select
+      id="sell_transmission"
+      class="form-control mx-auto w-auto"
+      name="sell_transmission"
+      required
+    >
+      <option value="Manual">Manual</option>
+      <option value="Automatic">Automatic</option>
+    </select>
+    <button
+      class="btn btn-primary mt-5 mr-2 d-inline-block"
+      name="transmission_continue"
+      type="submit"
+    >
+      Continue
+    </button>
+    <button
+      id="transmission_go_back"
+      class="btn btn-secondary mt-5 ml-2 d-inline-block"
+      name="transmission_go_back"
+      type="submit"
+    >
+      Go back
+    </button>
+  </form>
+</div>
+{% endblock %}

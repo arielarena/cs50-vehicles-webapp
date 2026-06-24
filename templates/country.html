@@ -1,0 +1,28 @@
+{% extends "layout.html" %} {% block title %} ENGENITY | Select a country {%
+endblock %} {% block main %}
+<div class="mt-5 mx-auto background-country">
+  <h1 class="h1-country"><em>Select your country</em></h1>
+  <form action="/" method="post">
+    <select
+      name="user_country"
+      class="form-control input-country mt-5 mb-3 mx-auto"
+      autofocus
+      required
+    >
+      <option value="None" disabled selected>None</option>
+      {% for i in range(len_countries) %}
+      <option value="{{ ''.join(countries[i].keys()) }}">
+        {{ ''.join(countries[i].keys()).title() }}
+      </option>
+      {% endfor %}
+    </select>
+    <button type="submit" name="user_country_btn" class="btn btn-primary mb-5">
+      Select
+    </button>
+  </form>
+  <p>This is needed in order to show vehicles that are sold in your country.</p>
+  {% if error_message %}
+  <p class="output">{{ error_message }}</p>
+  {% endif %}
+</div>
+{% endblock %}

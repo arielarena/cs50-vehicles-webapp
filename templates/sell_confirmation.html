@@ -1,0 +1,51 @@
+{% extends "layout.html" %}{% block title %} ENGENITY | Sell your car {%
+endblock %} {% block main %}
+<div class="mt-5 ml-5 mr-5">
+  <form class="mb-5" action="/sell" method="post">
+    <h1 class="h1-conf-sell mb-4"><em>Confirm the information.</em></h1>
+    <p id="conf_brand">Brand: {{ sell_info[0] }}</p>
+    <p id="conf_name">Name: {{ sell_info[1] }}</p>
+    <p id="conf_color">Color: {{ sell_info[2] }}</p>
+    <p id="conf_transmission">Transmission: {{ sell_info[3] }}</p>
+    <p id="conf_year">Year: {{ sell_info[4] }}</p>
+    <p id="conf_mileage">Mileage: {{ sell_info[5] }}km</p>
+    {% for i in range(len_s_imgs["length"]) %}
+    <img
+      id="conf_img"
+      class="img-sell mt-2"
+      src="../{{ sell_info[6][i] }}"
+      alt="Image of vehicle number {{ i + 1 }}"
+    />
+    {% endfor %}
+    <p class="mt-3" id="conf_price">Price: {{ sell_info[7] | usd }}</p>
+    <p>Commission: {{ sell_info[8] | usd }}</p>
+    <p>
+      If you want to add any extra description, you may so in the following box.
+    </p>
+    <textarea
+      name="extra_description"
+      class="form-control"
+      id="extra_description"
+      placeholder="Type here..."
+      cols="30"
+      rows="10"
+    ></textarea>
+    <br />
+    <p>Do you want to proceed?</p>
+    <button
+      name="conf_continue"
+      class="btn btn-success mr-2 conf-continue-sell"
+      type="submit"
+    >
+      Proceed
+    </button>
+    <button
+      name="conf_go_back"
+      class="btn btn-secondary ml-2 conf-go-back-sell"
+      type="submit"
+    >
+      Go back
+    </button>
+  </form>
+</div>
+{% endblock %}

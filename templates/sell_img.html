@@ -1,0 +1,63 @@
+{% extends "layout.html" %}{% block scripts %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let input = document.querySelector("#sell_img");
+    let go_back = document.querySelector("#img_go_back");
+    go_back.addEventListener("click", function () {
+      input.required = false;
+    });
+    let min = 3;
+    let max = 10;
+    input.addEventListener("change", function (event) {
+      if (event.target.files.length < min) {
+        alert(`You must upload a minimum of ${min} images`);
+        event.target.value = "";
+      } else if (event.target.files.length > max) {
+        alert(`You can upload a maximum of ${max} images`);
+        event.target.value = "";
+      }
+    });
+  });
+</script>
+{% endblock %}{% block title %} ENGENITY | Sell your car {% endblock %} {% block
+main %}
+<div class="background-sell mt-5 mx-auto">
+  <h5 class="h5-sell mx-auto mt-4 mb-4">Sell your car.</h5>
+  <hr />
+  <h1 class="h1-sell mt-5">Select at least 3 images of it.</h1>
+  <form
+    class="mt-5 mx-auto"
+    id="sell_img_form"
+    action="/sell"
+    method="post"
+    enctype="multipart/form-data"
+  >
+    <input
+      id="sell_img"
+      class="form-control input-image-sell mx-auto w-auto"
+      name="sell_img"
+      type="file"
+      accept="image/*"
+      multiple
+      required
+    />
+    <button
+      id="sell_img_button"
+      class="btn btn-primary mt-5 mr-2 d-inline-block"
+      name="img_continue"
+      type="submit"
+    >
+      Continue
+    </button>
+    <button
+      id="img_go_back"
+      class="btn btn-secondary mt-5 ml-2 d-inline-block"
+      name="img_go_back"
+      type="submit"
+    >
+      Go back
+    </button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+<div
+  class="search-output"
+  {%
+  if
+  not
+  results
+  %}style="display: none;"
+  {%
+  endif
+  %}
+>
+  <ul id="result">
+    {% for result in results %}
+    <li>
+      <a href="/car?id={{ result['id'] }}">
+        <div>
+          <div>
+            {{ result["brand"] }} {{ result["name"] }} - {{ result["year"] }}
+          </div>
+          <div>{{ result["mileage"] }}km</div>
+          <div>{{ result["price"] | usd }}</div>
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

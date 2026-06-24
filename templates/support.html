@@ -1,0 +1,44 @@
+{% extends "layout.html" %}{% block scripts %}
+<script>
+  function support_submit() {
+    alert("Message sent successfully!");
+  }
+</script>
+
+{% endblock %} {% block title %} ENGENITY | Support {% endblock %} {% block main
+%}
+<div class="mt-5 mr-5 ml-5 mb-5">
+  <h1 class="mb-3"><em>Support</em></h1>
+  <p>
+    Thanks for using Enginity! You are welcome to leave a message for improving
+    our site. If you are experiencing any difficulties, then let us know by
+    typing it in the box below, giving a detailed explanation of your
+    inconvinience.
+  </p>
+  <form action="/support" method="post" onsubmit="support_submit()">
+    <textarea
+      name="support"
+      id="support"
+      class="form-control textarea-support"
+      placeholder="Enter your message here..."
+      autocomplete="off"
+      autofocus
+      required
+    ></textarea>
+    <input
+      type="email"
+      name="support_email"
+      id="support_email"
+      class="form-control mt-3 mb-3 input-support"
+      placeholder="Email..."
+      pattern="^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$"
+      required
+    />
+    <p>
+      We will send you an email as a response to your inconvinience when we
+      address it.
+    </p>
+    <button id="submit" class="btn btn-primary" type="submit">Submit</button>
+  </form>
+</div>
+{% endblock %}

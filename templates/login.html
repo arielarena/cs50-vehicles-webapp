@@ -1,0 +1,32 @@
+{% extends "layout.html" %} {% block title %} ENGENITY | Log In {% endblock %}
+{% block main %}
+<div class="background-login-and-register mx-auto mt-5 mb-5">
+  <h1 class="h1-login-and-register mx-auto mb-5"><em>Log in.</em></h1>
+  <form action="/login" method="post" class="mx-auto">
+    <div class="mb-3">
+      <input
+        autocomplete="off"
+        autofocus
+        class="form-control mx-auto w-auto"
+        name="username"
+        placeholder="Username"
+        type="text"
+      />
+    </div>
+    <div class="mb-4">
+      <input
+        class="form-control mx-auto w-auto"
+        name="password"
+        placeholder="Password"
+        type="password"
+      />
+    </div>
+    <button class="btn btn-primary d-block mx-auto" type="submit">
+      Log In
+    </button>
+  </form>
+  {% if error_message %}
+  <p class="output-login-and-register mt-4 ml-3 mr-3">{{ error_message }}</p>
+  {% endif %}
+</div>
+{% endblock %}

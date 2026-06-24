@@ -1,0 +1,48 @@
+{% extends "layout.html" %}{% block scripts %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let input = document.querySelector("#sell_price");
+    let go_back = document.querySelector("#price_go_back");
+    go_back.addEventListener("click", function () {
+      input.required = false;
+    });
+  });
+</script>
+
+{% endblock %} {% block title %} ENGENITY | Sell your car {% endblock %} {%
+block main %}
+<div class="background-sell mt-5 mx-auto">
+  <h5 class="h5-sell mx-auto mt-4 mb-4">Sell your car.</h5>
+  <hr />
+  <h1 class="h1-sell mt-5">Set a price.</h1>
+  <form class="mt-5 mx-auto" action="/sell" method="post">
+    <input
+      id="sell_price"
+      class="form-control mx-auto w-auto"
+      name="sell_price"
+      type="number"
+      autocomplete="off"
+      placeholder="Price (USD)..."
+      autofocus
+      required
+      min="0"
+    />
+    <button
+      class="btn btn-primary mt-5 mr-2 d-inline-block"
+      name="price_continue"
+      type="submit"
+    >
+      Continue
+    </button>
+    <button
+      id="price_go_back"
+      class="btn btn-secondary mt-5 ml-2 d-inline-block"
+      name="price_go_back"
+      type="submit"
+    >
+      Go back
+    </button>
+  </form>
+</div>
+{% endblock %}

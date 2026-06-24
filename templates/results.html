@@ -1,0 +1,152 @@
+{% extends "layout.html" %} {% block scripts %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let input = document.querySelector("#search");
+    input.addEventListener("input", async function () {
+      let response = await fetch("/search?q=" + input.value);
+      let cars = await response.text();
+      document.querySelector("#result").innerHTML = cars;
+      if (input.value == "") {
+        document.querySelector("#result").innerHTML = "";
+      }
+    });
+  });
+</script>
+{% endblock %}{% block title %} ENGENITY | Results {% endblock %} {% block search
+%}
+<div class="search-bar">
+  <form
+    id="search_form"
+    action="/"
+    method="post"
+    class="d-flex position-relative"
+  >
+    <input
+      id="search"
+      class="form-control"
+      name="q"
+      type="text"
+      autocomplete="off"
+      placeholder="Search..."
+      required
+    />
+    <button type="submit" class="btn btn-link ml-3 search-btn">
+      <img
+        src="../static/misc/search_icon.png"
+        alt="search icon"
+        class="search-img"
+      />
+    </button>
+  </form>
+  <div id="result"></div>
+</div>
+{% endblock %} {% block main %}
+<div class="background-results ml-5 mt-5 mr-5">
+  <div class="options-results mx-auto">
+    <form action="/results" method="post">
+      <div>
+        <h3 class="h3-results">Mileage:</h3>
+        <div class="mileage-results">
+          <input
+            class="form-control d-inline-block min-mileage-results text-results"
+            type="number"
+            name="results_mileage_min"
+            value="{% if preferences %}{% if preferences['results_mileage_min'] %}{{ preferences['results_mileage_min'] }}{% endif %}{% else %}{% endif %}"
+            min="0"
+            step="1"
+            placeholder="Minimum..."
+            onfocus="this.previousValue = this.value"
+            onkeydown="this.previousValue = this.value"
+            oninput="validity.valid || (value = this.previousValue)"
+          />
+          <p class="d-inline-block p-mileage-results">—</p>
+          <input
+            class="form-control d-inline-block max-mileage-results text-results"
+            type="number"
+            name="results_mileage_max"
+            value="{% if preferences %}{% if preferences['results_mileage_max'] %}{{ preferences['results_mileage_max'] }}{% endif %}{% else %}{% endif %}"
+            min="0"
+            step="1"
+            placeholder="Maximum..."
+            onfocus="this.previousValue = this.value"
+            onkeydown="this.previousValue = this.value"
+            oninput="validity.valid || (value = this.previousValue)"
+          />
+        </div>
+      </div>
+      <div>
+        <h3 class="h3-results">Price:</h3>
+        <div class="price-results">
+          <input
+            class="form-control min-price-results text-results"
+            type="number"
+            name="results_price_min"
+            value="{% if preferences %}{% if preferences['results_price_min'] %}{{ preferences['results_price_min'] }}{% endif %}{% else %}{% endif %}"
+            min="0"
+            step="1"
+            placeholder="Minimum..."
+            onfocus="this.previousValue = this.value"
+            onkeydown="this.previousValue = this.value"
+            oninput="validity.valid || (value = this.previousValue)"
+          />
+          <p class="d-inline-block p-price-results">—</p>
+          <input
+            class="form-control d-inline-block max-price-results text-results"
+            type="number"
+            name="results_price_max"
+            value="{% if preferences %}{% if preferences['results_price_max'] %}{{ preferences['results_price_max'] }}{% endif %}{% else %}{% endif %}"
+            min="0"
+            step="1"
+            placeholder="Maximum..."
+            onfocus="this.previousValue = this.value"
+            onkeydown="this.previousValue = this.value"
+            oninput="validity.valid || (value = this.previousValue)"
+          />
+        </div>
+      </div>
+      <div>
+        <h3 class="h3-results">Transmission:</h3>
+        <select name="results_transmission" class="form-control transmission-results text-results">
+          <option value="None" {% if preferences %}{% if preferences["results_transmission"] == "None" %}selected{% endif %}{% endif %}>None</option>
+          <option value="Manual" {% if preferences %}{% if preferences["results_transmission"] == "Manual" %}selected{% endif %}{% endif %}>Manual</option>
+          <option value="Automatic" {% if preferences %}{% if preferences["results_transmission"] == "Automatic" %}selected{% endif %}{% endif %}>Automatic</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-info d-block mt-3 mb-3 text-results">Search</button>
+    </form>
+  </div>
+  {% if results_search %}
+    {% for result in results_search %}
+  <a href="/car?id={{ result['id'] }}">
+    <div class="vehicle-div-index-and-results">
+      <div class="vehicle-image-div-index-and-results">
+        <img
+          src="{{ result['image_dir'] + '/' + result['image_file'] }}"
+          alt="Vehicle"
+          class="vehicle-img-index-and-results"
+        />
+      </div>
+      <div class="vehicle-info-less-index-and-results">
+        <div>
+          <span>{{ result["name"] }} • {{ result["year"] }}</span>
+        </div>
+        <div>
+          <p>{{ result["brand"] }} - {{ result["mileage"] }}km</p>
+        </div>
+        <div>
+          <span>{{ result["price"] | usd }}</span>
+        </div>
+      </div>
+    </div>
+  </a>
+
+    {% endfor %} 
+  {% else %}
+    <div>
+      <h1>No results.</h1>
+      <p>We are sorry! We could not find any results.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

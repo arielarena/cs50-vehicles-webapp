@@ -1,0 +1,36 @@
+{% extends "layout.html" %} {% block title %} ENGENITY | History {% endblock %}
+{% block main %}
+<div class="background-history mx-auto table-responsive">
+  {% if history %}
+  <table class="table table-bordered table-hover mt-3">
+    <caption>
+      History of transactions
+    </caption>
+    <thead>
+      <tr>
+        <th class="col">Car</th>
+        <th class="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for transaction in history %}
+      <tr>
+        <td>
+          <a href="/car?id={{ transaction['id'] }}">
+            {{ transaction["brand"] }} {{ transaction["name"] }}
+          </a>
+        </td>
+        <td>
+          {% if transaction["action"] == "bought" %}Bought{% elif
+          transaction["action"] == "for sale" %}For sale{% elif
+          transaction["action"] == "sold" %}Sold{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <h3 class="mt-5 text-center"><em>No history.</em></h3>
+  {% endif %}
+</div>
+{% endblock %}
